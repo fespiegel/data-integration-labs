@@ -81,3 +81,16 @@ I used Claude whenever I got stuck. I did not log every prompt, so these are rep
 - What I rejected or changed: Claude's first explanation of which digit differs between 2007 and 2077 was wrong. I corrected it: they differ in one digit. I also wrote "2077 lies in the future" instead of relying on the year 2014, which is only Claude's assumption from the file name.
 
 **How I checked it:** I compared the year range of the journal with the possible one-digit changes of 2077.
+
+## 2026-11-26 · Lab 2, Task 3, Question 4 (lines are not fields)
+
+**Tool and model:** Claude (Claude Sonnet 5.5), claude.ai
+
+**My own attempt first:** I used `grep` with `-c` and `-i` on the whole file. I also added `-w` by mistake, because I misread slide 44. For the titles I tried `cut -f 9 | grep -c -i africa 2014-01_JA.tsv`, which gave 33577, the same number as the whole-line search.
+
+**Prompt:** I asked whether my `grep` command was correct, and later why my `cut` command gave the same number as the whole-line search.
+- Claude's answer: `-w` is not needed for this question. A command that has a file name reads that file and ignores the pipe, so the file name has to stand after `cut`, where the data enters the chain.
+- What I accepted: `grep -c -i africa 2014-01_JA.tsv` (33577) and `cut -f 9 2014-01_JA.tsv | grep -c -i africa` (13711).
+- What I rejected or changed: I removed `-w`.
+
+**How I checked it:** The title count (13711) is smaller than the line count (33577), as expected, because the title is only one of 13 columns. The explanation for why the numbers differ is my own: the first command also searches all other columns.
