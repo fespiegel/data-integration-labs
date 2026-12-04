@@ -207,4 +207,27 @@ cut -f 5,13 2014-01_JA.tsv |
 
 **Answer:** The other articles of FRANCAIS DANS LE MONDE are from 1995 to 2013, so 2077 is outside the range of the journal and the data (2014). Among the years that differ from 2077 in one digit, only 2007 lies in that range (226 articles). So 2007 was probably meant, most likely a typo.
 
+## 4. Lines are not fields
 
+### How many lines contain "africa" in any case?
+
+```bash
+grep -c -i africa 2014-01_JA.tsv    # count lines containing africa, ignoring case
+```
+
+```text
+33577
+```
+
+### How many titles contain "africa" in any case?
+
+```bash
+cut -f 9 2014-01_JA.tsv |           # take column 9 (Title) from every line
+  grep -c -i africa                 # count titles containing africa, ignoring case
+```
+
+```text
+13711
+```
+
+**Answer:** 33,577 lines contain "africa" in any case, but only 13,711 titles do. The first command searches the whole line, so it also finds "africa" in the other columns (Creator, Journal, Citation, Place, Publisher and so on). `cut -f 9` limits the search to the title.
