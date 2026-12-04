@@ -94,3 +94,16 @@ I used Claude whenever I got stuck. I did not log every prompt, so these are rep
 - What I rejected or changed: I removed `-w`.
 
 **How I checked it:** The title count (13711) is smaller than the line count (33577), as expected, because the title is only one of 13 columns. The explanation for why the numbers differ is my own: the first command also searches all other columns.
+
+## 2026-11-26 · Lab 2, Task 3, Question 5 (where does a file come from?)
+
+**Tool and model:** Claude (Claude Sonnet 5.5), claude.ai
+
+**My own attempt first:** I wanted to check the claim by counting. I searched the big file with `grep` for africa and for america, and compared these counts with the number of articles in the africa and america files (`wc -l`). I thought that equal numbers would be a proof.
+
+**Prompt:** I asked whether equal counts prove that the files contain the same articles, and how the check works with `diff`.
+- Claude's answer: Equal counts, plus the fact that every title in the small file contains africa, are good evidence, but not a proof. The same number could hide different articles. To be sure, the title lists have to be compared with `diff`, as in the hint "checking a claim". Claude also wrote the commands: save the titles of both files in two new files (`cut -f 9 ... | grep -i ...` for the big file, `cut -f 9 ... | tail -n +2` for the small file) and compare them with `diff`.
+- What I accepted: The counting check as a first test, and the `diff` comparison for Africa and America. `diff` itself comes from the hint of the task, not from Claude.
+- What I rejected or changed: Claude's first suggestions with `sort`, `uniq -c` and a code with several helper files, because they were not in the course material (slides 44 to 46) and not needed. I used the plain version with two helper files and deleted them afterwards.
+
+**How I checked it:** For Africa, `diff` printed nothing and both lists have 13,711 lines. For America, both lists have 27,391 lines, and `diff` showed one difference: the same article with a damaged character (encoding problem). Claude suggested the explanation as an encoding error; I checked it against the output.
