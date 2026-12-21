@@ -231,3 +231,101 @@ cut -f 9 2014-01_JA.tsv |           # take column 9 (Title) from every line
 ```
 
 **Answer:** 33,577 lines contain "africa" in any case, but only 13,711 titles do. The first command searches the whole line, so it also finds "africa" in the other columns (Creator, Journal, Citation, Place, Publisher and so on). `cut -f 9` limits the search to the title.
+
+## 5. Where does a file come from?
+
+```bash
+# Africa
+cut -f 9 2014-01_JA.tsv | grep -i africa > from-original.txt
+cut -f 9 2014-01-31_JA-africa.tsv > from-extract.txt
+diff from-original.txt from-extract.txt
+
+# America
+cut -f 9 2014-01_JA.tsv | grep -i america > from-original.txt
+cut -f 9 2014-01-31_JA-america.tsv > from-extract.txt
+diff from-original.txt from-extract.txt
+```
+
+Africa:
+```text
+0a1
+> Title
+```
+America:
+```text
+0a1
+> Title
+12280c12281
+< British Trade with Spanish America, 1763Ã¯Â¿Â½1808 - by Pearce, A. J.
+---
+> British Trade with Spanish America, 1763ï¿½1808 - by Pearce, A. J.
+```
+
+**Answer:** The claim holds for both files: the titles match, in the same order.
+
+- Title is the header line of each extract.
+- One America title differs only because of an encoding error: the character between the years is garbled differently in the two files.
+
+Only the titles were compared here, so other columns can still differ
+
+## 6. Spreadsheet damage
+
+File: `2014-01_JA.tsv` (507,731 articles plus one header line)
+
+### What are the most frequent values of `Issue`?
+
+```bash
+cut -f 3 2014-01_JA.tsv | sort | uniq -c | sort -nr | head -n 20
+```
+
+```text
+  99743 1
+  96514 2
+  75421 3
+  58325 4
+  30668
+   9650 5
+   5325 6
+   4219 01-Feb
+   3157 03-Apr
+   2736 7
+   2077 8
+   2035 10
+   2009 12
+   1965 11
+   1829 9
+   1731 02-Mar
+    793 SUM
+    781 AUT
+    732 WIN
+    707 SPR
+```
+
+**Answer:** Not issue numbers are the dates `01-Feb`, `03-Apr` and `02-Mar`, the labels `SUM`, `AUT`, `WIN` and `SPR` (apparently seasons), and 30,668 empty fields.
+
+### What does `Citation` say in the same rows?
+
+```bash
+cut -f 3,8 2014-01_JA.tsv | grep '^01-Feb' | head -n 1
+cut -f 3,8 2014-01_JA.tsv | grep '^02-Mar' | head -n 1
+```
+
+```text
+01-Feb	WASHINGTON MONTHLY 28(1/2), 4-9. (1996)
+02-Mar	NORTHEAST AFRICAN STUDIES 1(2/3), 7-18. (1994)
+```
+
+**Answer:** A spreadsheet program read double issue numbers as dates. `1/2` became `01-Feb` and `2/3` became `02-Mar`: the day is the first issue and the month is the second.
+
+### How many rows are affected?
+
+```bash
+cut -f 3 2014-01_JA.tsv |
+  grep -c -E '^[0-9]{2}-[A-Z][a-z]{2}$'   # two digits, hyphen, month
+```
+
+```text
+11632
+```
+
+**Answer:** 11,632 of 507,731 articles (about 2.3%). The original numbers can still be read from `Citation`.
