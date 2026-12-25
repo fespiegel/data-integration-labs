@@ -9,3 +9,60 @@
 None of the hits is a usable film ratings dataset. The first Zenodo result is derived from IMDb and has a non-commercial licence, so I followed IMDb back to its original publisher.
 
 **Chosen dataset:** IMDb `title.ratings.tsv.gz`, from the original publisher, https://datasets.imdbws.com/ (gzipped TSV, machine-readable).
+
+
+## Task 6 · Profile the dataset
+
+### Facts
+
+| | |
+|---|---|
+| **Title** | IMDb Non-Commercial Datasets: `title.ratings.tsv.gz` |
+| **Publisher** | IMDb (original publisher, no copy) |
+| **Link** | https://datasets.imdbws.com/ |
+| **Formats** | gzipped TSV (UTF-8), header in the first line, `\N` marks missing values |
+| **Size** | 1 file of 8.5 MB compressed (30 MB unpacked): 1,747,137 rows, 3 columns |
+| **Coverage** | all IMDb titles that have ratings, worldwide, one row per title (a snapshot, no time dimension) |
+| **Last update** | downloaded on 2026-12-25; IMDb refreshes the files daily |
+| **Licence** | IMDb terms: personal and non-commercial use, no republishing; not an open licence |
+
+### Stars
+
+0 stars. The first star needs an open licence, which IMDb's terms don't give. Apart from that, the file is structured (★★) and in an open format, TSV (★★★). Missing for the next star: an open licence.
+
+### Open the data
+
+Tools: `head`, `wc`, `grep` and `awk` in Git Bash. I didn't use a spreadsheet, because 1,747,137 rows are more than a spreadsheet's 1,048,576-row limit, so it would cut off rows without a warning.
+
+| Column | Minimum | Maximum | Mean |
+|---|---|---|---|
+| `averageRating` | 1.0 | 10.0 | 6.97 |
+| `numVotes` | 5 | 3,277,698 | 1,038.54 |
+
+Empty cells: 0 lines contain `\N`, so no value is missing in this file.
+
+Odd things:
+- The file is plain UTF-8 and tab-separated, with no totals row.
+- Every title has at least 5 votes (minimum 5).
+- `numVotes` is very skewed: the mean is about 1,039 but the maximum is over 3 million, so a few titles have most of the votes. The median would describe a typical title better than the mean.
+- Ratings have one decimal and run from 1.0 to 10.0.
+
+### Data dictionary
+
+| Column | Meaning | Type, unit | Example |
+|---|---|---|---|
+| `tconst` | unique ID of a title on IMDb | string | `tt0000001` |
+| `averageRating` | weighted average of all individual user ratings | number with one decimal, scale 1.0 to 10.0 | `5.7` |
+| `numVotes` | number of votes the title has received | integer, votes | `2250` |
+
+The file has only three columns. The publisher documents them: https://developer.imdb.com/non-commercial-datasets
+
+### Licence
+
+Not open according to the Open Definition: use is limited to personal and non-commercial purposes and the data may not be republished. When reusing it, I must use it non-commercially only, credit IMDb with the notice from its terms, and not publish the file.
+
+Attribution (TASL): "IMDb Non-Commercial Datasets (title.ratings)" by IMDb, https://datasets.imdbws.com/, IMDb non-commercial terms.
+
+### People
+
+No personal data: one row per title with an ID, an average and a count, and no names or user information.
