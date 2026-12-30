@@ -66,3 +66,20 @@ Attribution (TASL): "IMDb Non-Commercial Datasets (title.ratings)" by IMDb, http
 ### People
 
 No personal data: one row per title with an ID, an average and a count, and no names or user information.
+
+## Task 7 · Review it with the FAIR principles
+
+| Principle | Rating | Evidence |
+|---|---|---|
+| F1 | ~ | Titles have a persistent ID (`tconst`, e.g. `tt0000001`), and the file has a stable URL, https://datasets.imdbws.com/title.ratings.tsv.gz. The dataset itself has no DOI. |
+| F2 | ~ | The columns are described at https://developer.imdb.com/non-commercial-datasets, but there is no metadata record with publisher, dates and keywords. |
+| F4 | ✗ | Not in GovData, Zenodo or another data portal. I only found it through IMDb's own site. |
+| A1 | ✓ | Downloaded with `curl` over HTTPS, no login. |
+| I1 | ✓ | Gzipped TSV in UTF-8, readable with any tool. |
+| I2, I3 | ~ | The IDs `tconst` link to IMDb titles and can be joined with TMDB (`imdb_id`) and Wikidata. There are no other standard codes, and the file itself contains no links. |
+| R1 | ~ | The three columns are documented, but how the weighted average is calculated is not explained. |
+| R1.1 | ✗ | The terms say personal and non-commercial use, in text on IMDb's site. There is no licence in machine-readable metadata, and it is not an open licence. |
+| R1.2 | ~ | IMDb is the original publisher and the files are updated daily, but there is no description of how the ratings were collected. |
+| R1.3 | ✗ | No community standard such as DCAT-AP is used. |
+
+**Is it FAIR, open, or both?** It is neither fully. It is easy to find and download and is in a good format, so it is partly FAIR, but it is not open, because the licence forbids republishing and commercial use. The licence is also the weakest FAIR point.
